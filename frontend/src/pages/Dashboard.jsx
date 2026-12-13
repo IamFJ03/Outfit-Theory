@@ -1,30 +1,81 @@
+import { useState } from "react";
 import hero from '../assets/hero.jpg'
+import hero1 from '../assets/hero1.png'
+import trending1 from '../assets/trending1.png'
+import trending2 from '../assets/trending2.png'
+import trending3 from '../assets/trending3.png'
+import sneakers from '../assets/sneakers.png'
+import sunglasses from '../assets/sunglasses.png'
+import necklace from '../assets/necklace.png'
+import cap from '../assets/cap.png'
+import sandals from '../assets/sandals.png'
 
 const HERO_IMAGE = hero;
-
-// Instrument Serif  -> close to Editor's Note (headings, logo)
-// Poppins           -> body copy
-// Oswald            -> nav and buttons
-const FONTS = `@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Oswald:wght@400;500&family=Poppins:wght@400;500;600&display=swap');`;
-
+const FONTS = `@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Nunito+Sans:wght@500&family=Oswald:wght@400;500&family=Poppins:wght@400;500;600&display=swap');`;
 const serif = "font-['Instrument_Serif',serif]";
 const sans = "font-['Poppins',sans-serif]";
 const condensed = "font-['Oswald',sans-serif]";
+const caption = "font-['Nunito_Sans',Avenir,sans-serif]";
+
+const FEATURES = [
+  {
+    tab: "Curated Outfits",
+    title: "Shop Curated Outfits",
+    text: "Discover Complete Looks Thoughtfully Selected By Style Experts, So Every Piece Works Perfectly Together. From Everyday Essentials To Occasion-Ready Outfits, Dressing Well Has Never Felt This Effortless.",
+    image: hero1,
+  },
+  // The design only shows the first tab's text: replace the four below with your own copy
+  { tab: "Capsule Wardrobe", title: "Build A Capsule Wardrobe", text: "A Small Set Of Versatile Pieces That Mix And Match With Ease.", image: "" },
+  { tab: "Checked For Quality", title: "Checked For Quality", text: "Every Piece Is Reviewed For Fabric, Finish, And Fit.", image: "" },
+  { tab: "Made To Measure", title: "Made To Measure", text: "Clothing Cut To Your Measurements And Preferences.", image: "" },
+  { tab: "Virtually Try On", title: "Virtually Try On", text: "See How A Look Suits You Before You Buy.", image: "" },
+];
+
+const PRODUCTS = [
+  { name: "Riviera Linen Co-Ord", image: trending1 },
+  { name: "Refined City Blazer Look", image: trending2 },
+  { name: "Resort Leopard Statement Outfit", image: trending3 },
+];
 
 const PROBLEMS = [
   {
-    title: "Hard To Match Outfits.",
-    text: "You Own Several Good Pieces, But Combining The Right Colours, Fits, Fabrics, And Accessories Into One Polished Look Feels Difficult.",
+    title: ["Hard To Match", "Outfits."],
+    text: [
+      "You Own Several Good Pieces, But",
+      "Combining The Right Colours, Fits,",
+      "Fabrics, And Accessories Into One",
+      "Polished Look Feels Difficult.",
+    ],
   },
   {
-    title: "Not Enough Time.",
-    text: "Busy Mornings Leave Little Time To Plan Outfits, Compare Options, And Decide What To Wear Without Feeling Rushed Or Uncertain.",
+    title: ["Not Enough", "Time."],
+    text: [
+      "Busy Mornings Leave Little Time",
+      "To Plan Outfits, Compare Options,",
+      "And Decide What To Wear",
+      "Without Feeling Rushed Or",
+      "Uncertain.",
+    ],
   },
   {
-    title: "Unsure What Suits You.",
-    text: "Understanding Which Colours, Silhouettes, Fits, And Styles Complement Your Body Type And Personality Can Feel Confusing Without Expert Guidance.",
+    title: ["Unsure What Suits", "You."],
+    text: [
+      "Understanding Which Colours,",
+      "Silhouettes, Fits, And Styles",
+      "Complement Your Body Type And",
+      "Personality Can Feel Confusing",
+      "Without Expert Guidance.",
+    ],
   },
 ];
+
+const IMAGE_MAP = {
+  sneakers,
+  sunglasses,
+  necklace,
+  cap,
+  sandals,
+};
 
 function Icon({ label, children }) {
   return (
@@ -103,8 +154,6 @@ function Hero() {
           className="absolute inset-0 h-full w-full object-cover"
         />
       )}
-      {/* Darkens the photo so the white text stays readable */}
-      <div className="absolute inset-0 bg-black/20" />
 
       <Navbar />
 
@@ -129,14 +178,21 @@ function Hero() {
   );
 }
 
+// Sizes use min(vw, px): the row keeps the design's proportions and stops growing at 1440px.
 function ProblemCard({ title, text }) {
   return (
-    <article className="bg-[#1e1e1e] p-3 text-center text-white">
-      <div className="flex h-full min-h-[300px] flex-col items-center border border-dashed border-white/25 px-5 pt-9 pb-6">
-        <h3 className={`${serif} max-w-[260px] text-[28px] uppercase leading-[1.2] tracking-wide`}>
-          {title}
+    <article className="bg-[#1e1e1e] p-[min(0.45vw,6px)] text-center text-white max-[559px]:p-2">
+      <div className="flex h-full min-h-[min(21.6vw,312px)] flex-col items-center border border-dashed border-white/25 px-1 pt-[min(2.6vw,38px)] pb-[min(1.8vw,26px)] max-[559px]:min-h-0 max-[559px]:py-8">
+        <h3 className={`${serif} text-[length:min(2.3vw,33px)] uppercase leading-[1.1] tracking-wide max-[559px]:text-2xl`}>
+          {title.map((line) => (
+            <span key={line} className="block">{line}</span>
+          ))}
         </h3>
-        <p className={`${sans} mt-10 text-base leading-relaxed`}>{text}</p>
+        <p className={`${sans} mt-[min(2.7vw,39px)] text-[length:min(1.12vw,16px)] font-medium leading-[1.5] max-[559px]:mt-6 max-[559px]:text-sm`}>
+          {text.map((line) => (
+            <span key={line} className="block">{line}</span>
+          ))}
+        </p>
       </div>
     </article>
   );
@@ -144,20 +200,21 @@ function ProblemCard({ title, text }) {
 
 function Problems() {
   return (
-    <section className="px-6 pt-14 pb-12 text-center">
-      <h2 className={`${serif} text-4xl text-[#141414] md:text-[44px]`}>
+    <section className="pt-[min(3.9vw,56px)] pb-[min(3.5vw,50px)] text-center max-[559px]:py-10">
+      <h2 className={`${serif} text-[length:min(3.1vw,44px)] leading-tight text-[#141414] max-[559px]:text-3xl`}>
         Does This Sound Familiar?
       </h2>
 
-      <div className="mx-auto mt-14 grid max-w-[1165px] gap-6 md:grid-cols-3 lg:gap-[60px]">
+      {/* Three cards in one row (stacked only on phones) */}
+      <div className="mx-auto mt-[min(3.4vw,49px)] grid w-[min(81.4vw,1172px)] grid-cols-3 gap-[min(4.2vw,60px)] max-[559px]:mt-8 max-[559px]:w-[85vw] max-[559px]:grid-cols-1 max-[559px]:gap-5">
         {PROBLEMS.map((problem) => (
-          <ProblemCard key={problem.title} {...problem} />
+          <ProblemCard key={problem.title[0]} {...problem} />
         ))}
       </div>
 
       <button
         type="button"
-        className={`${condensed} mt-12 bg-[#d64a0b] px-11 py-4 text-sm font-medium uppercase tracking-wide text-white transition-colors hover:bg-[#b83f08]`}
+        className={`${condensed} mt-[min(3.3vw,48px)] bg-[#d64a0b] px-[min(3.1vw,44px)] py-[min(1.1vw,16px)] text-[length:min(1.15vw,15px)] font-medium uppercase tracking-wide text-white transition-colors hover:bg-[#b83f08] max-[559px]:mt-8 max-[559px]:px-10 max-[559px]:py-4 max-[559px]:text-sm`}
       >
         Let’s Fix This <span aria-hidden="true">→</span>
       </button>
@@ -181,6 +238,193 @@ function Divider() {
   );
 }
 
+// Grey box until you add a link
+function Photo({ src, alt, className }) {
+  return (
+    <div className={`overflow-hidden bg-neutral-300 ${className}`}>
+      {src && <img src={src} alt={alt} className="h-full w-full object-cover" />}
+    </div>
+  );
+}
+
+function OrangeButton({ children, className = "" }) {
+  return (
+    <button
+      type="button"
+      className={`${condensed} bg-[#d64a0b] px-[min(1.1vw,16px)] py-[min(0.85vw,12px)] text-[length:min(1.05vw,15px)] font-medium uppercase tracking-wider text-white transition-colors hover:bg-[#b83f08] max-[559px]:px-8 max-[559px]:py-3 max-[559px]:text-sm ${className}`}
+    >
+      {children} <span aria-hidden="true">→</span>
+    </button>
+  );
+}
+
+function Reimagined() {
+  const [active, setActive] = useState(0);
+  const feature = FEATURES[active];
+
+  return (
+    <section className="bg-[#fef4f0] pt-[min(6vw,86px)] pb-[min(5.8vw,84px)] text-center max-[559px]:px-6 max-[559px]:py-12">
+      <h2 className={`${serif} text-[length:min(4.3vw,62px)] leading-tight text-[#111] max-[559px]:text-4xl`}>
+        Men’s shopping, reimagined
+      </h2>
+
+      <div className="mt-[min(3.5vw,50px)] grid grid-cols-[28.8%_41.5%_29.7%] items-center max-[559px]:mt-8 max-[559px]:grid-cols-1 max-[559px]:gap-8">
+        <ul className="pl-[min(2vw,29px)] max-[559px]:pl-0">
+          {FEATURES.map((item, i) => (
+            <li key={item.tab}>
+              <button
+                type="button"
+                aria-pressed={i === active}
+                onClick={() => setActive(i)}
+                className={`${condensed} text-[length:min(2vw,29px)] font-medium uppercase leading-[1.95] transition-colors max-[559px]:text-xl ${
+                  i === active ? "text-[#d64a0b]" : "text-[#f6bda3] hover:text-[#e8875a]"
+                }`}
+              >
+                {item.tab}
+              </button>
+            </li>
+          ))}
+        </ul>
+
+        <Photo src={feature.image} alt={feature.title} className="aspect-[287/177] w-full" />
+
+        <div aria-live="polite" className="mx-auto w-[min(19.6vw,282px)] max-[559px]:w-full">
+          <p className={`${serif} text-[length:min(3.5vw,50px)] leading-none text-[#b9aaa6] max-[559px]:text-4xl`}>
+            {active + 1}
+          </p>
+          <h3 className={`${sans} mt-[min(1.4vw,20px)] text-[length:min(1.18vw,17px)] font-semibold uppercase text-[#111] max-[559px]:text-base`}>
+            {feature.title}
+          </h3>
+          <p className={`${sans} mt-[min(0.8vw,12px)] text-[length:min(1.03vw,15px)] leading-[1.3] text-[#7d7472] max-[559px]:text-sm`}>
+            {feature.text}
+          </p>
+        </div>
+      </div>
+
+      <OrangeButton className="mt-[min(5vw,72px)] max-[559px]:mt-8">Get Started</OrangeButton>
+    </section>
+  );
+}
+
+function Trending() {
+  return (
+    <section className="px-[min(4.5vw,65px)] pt-[min(5.8vw,84px)] pb-[min(5.5vw,80px)] max-[559px]:px-6 max-[559px]:py-12">
+      <div className="flex items-center justify-between gap-4">
+        <div>
+          <h2 className={`${serif} text-[length:min(2.8vw,40px)] leading-tight text-[#111] max-[559px]:text-3xl`}>
+            Trending for spring/summer
+          </h2>
+          <p className={`${sans} mt-[min(0.8vw,12px)] text-[length:min(1.3vw,19px)] text-[#6f6f6f] max-[559px]:text-sm`}>
+            Check Out These Stylish Spring/Summer Wardrobe Additions From The He Spoke Style Shop.
+          </p>
+        </div>
+        <OrangeButton className="shrink-0">Shop All</OrangeButton>
+      </div>
+
+      <div className="mt-[min(4.3vw,62px)] grid grid-cols-3 gap-[min(6.2vw,90px)] max-[559px]:mt-8 max-[559px]:grid-cols-1 max-[559px]:gap-8">
+        {PRODUCTS.map((product) => (
+          <a key={product.name} href="#" className="group">
+            <Photo
+              src={product.image}
+              alt={product.name}
+              className="aspect-[181/245] w-full transition-opacity group-hover:opacity-90"
+            />
+            <p className={`${caption} mt-[min(1.1vw,16px)] text-[length:min(0.98vw,14px)] text-[#111] max-[559px]:text-sm`}>
+              {product.name}
+            </p>
+          </a>
+        ))}
+      </div>
+    </section>
+  );
+}
+const MINI_CAPSULE = [
+  { name: "Street Fashion Capsule - Made In Italy", image: "/images/street-capsule.jpg" },
+  { name: "Summer Capsule - Made In Italy", image: "/images/summer-capsule.jpg" },
+];
+
+const CAPSULES = [
+  { tab: "Mini Capsule", items: MINI_CAPSULE },
+  { tab: "Full Capsule", items: MINI_CAPSULE },
+];
+
+const ACCESSORIES = ["Sneakers", "Sunglasses", "Necklace", "Cap", "Sandals"].map((name) => ({
+  name,
+  image: IMAGE_MAP[name.toLowerCase()],
+}));
+
+function CapsuleShop() {
+  const [active, setActive] = useState(0);
+
+  return (
+    <section className="grid grid-cols-[25.6%_1fr] bg-[#f7f7f7] px-[min(4.6vw,66px)] pt-[min(5.3vw,76px)] pb-[min(5.8vw,84px)] max-[559px]:grid-cols-1 max-[559px]:gap-8 max-[559px]:px-6 max-[559px]:py-12">
+      <div className="flex flex-col items-start">
+        <h2 className={`${serif} text-[length:min(2.9vw,42px)] leading-tight text-[#111] max-[559px]:text-3xl`}>Shop</h2>
+        <p className={`${sans} mt-[min(0.3vw,4px)] w-[min(33vw,480px)] text-[length:min(1.3vw,19px)] leading-[1.4] text-[#6f6f6f] max-[559px]:w-full max-[559px]:text-sm`}>
+          Every Capsule Is Unique, Because It Is Created Just For You.
+        </p>
+
+        <div className="mt-[min(12vw,173px)] max-[559px]:mt-6">
+          {CAPSULES.map((capsule, i) => (
+            <button
+              key={capsule.tab}
+              type="button"
+              aria-pressed={i === active}
+              onClick={() => setActive(i)}
+              className={`${condensed} block text-[length:min(2.4vw,35px)] font-medium uppercase leading-[1.75] transition-colors max-[559px]:text-2xl ${
+                i === active ? "text-[#111]" : "text-[#9a9a9a] hover:text-[#555]"
+              }`}
+            >
+              {capsule.tab}
+            </button>
+          ))}
+        </div>
+
+        <OrangeButton className="mt-[min(14vw,202px)] max-[559px]:mt-6">Shop Capsule</OrangeButton>
+      </div>
+
+      <div className="grid grid-cols-2 items-end pt-[min(9.8vw,141px)] max-[559px]:pt-0">
+        {CAPSULES[active].items.map((item) => (
+          <a key={item.name} href="#" className="group flex flex-col items-center text-center">
+            <div className="flex h-[min(29.6vw,426px)] w-full items-center justify-center max-[559px]:h-48">
+              {item.image && (
+                <img src={item.image} alt={item.name} className="h-full w-full object-contain mix-blend-darken transition-transform group-hover:scale-[1.03]" />
+              )}
+            </div>
+            <p className={`${sans} mt-[min(2.6vw,37px)] text-[length:min(1.05vw,15px)] font-medium text-[#111] max-[559px]:mt-3 max-[559px]:text-xs`}>
+              {item.name}
+            </p>
+          </a>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Accessories() {
+  return (
+    <section className="pt-[min(6.1vw,88px)]">
+      <div className="flex items-center justify-between px-[min(4.6vw,66px)] max-[559px]:px-6">
+        <h2 className={`${serif} text-[length:min(2.8vw,40px)] leading-tight text-[#111] max-[559px]:text-3xl`}>
+          Accessories
+        </h2>
+        <OrangeButton>Shop All</OrangeButton>
+      </div>
+
+      <div className="mt-[min(3.5vw,50px)] grid grid-cols-5 gap-[min(0.9vw,13px)] max-[559px]:mt-8 max-[559px]:grid-cols-2 max-[559px]:gap-2">
+        {ACCESSORIES.map((item) => (
+          <a key={item.name} href="#" className="group text-center">
+            <Photo src={item.image} alt={item.name} className="aspect-square w-full transition-opacity group-hover:opacity-90" />
+            <p className={`${sans} mt-[min(1.4vw,20px)] text-[length:min(1.05vw,15px)] text-[#111] max-[559px]:mt-2 max-[559px]:text-sm`}>
+              {item.name}
+            </p>
+          </a>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export default function OutfitTheory() {
   return (
     <div className="min-h-screen bg-white antialiased">
@@ -189,6 +433,11 @@ export default function OutfitTheory() {
       <main>
         <Hero />
         <Problems />
+        <Divider />
+        <Reimagined />
+        <Trending />
+        <CapsuleShop />
+        <Accessories />
         <Divider />
       </main>
     </div>
