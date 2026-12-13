@@ -1,26 +1,35 @@
 import { useState } from "react";
-import hero from '../assets/hero.jpg'
-import hero1 from '../assets/hero1.png'
-import trending1 from '../assets/trending1.png'
-import trending2 from '../assets/trending2.png'
-import trending3 from '../assets/trending3.png'
-import sneakers from '../assets/sneakers.png'
-import sunglasses from '../assets/sunglasses.png'
-import necklace from '../assets/necklace.png'
-import cap from '../assets/cap.png'
-import sandals from '../assets/sandals.png'
-import outfit1_shirt from '../assets/outfit1_shirt.png'
-import outfit1_pant from '../assets/outfit1_pant.png'
-import outfit1_shoe from '../assets/outfit1_shoe.png'
-import outfit2_shirt from '../assets/outfit2_shirt.png'
-import outfit2_pant from '../assets/outfit2_pant.png'
-import outfit2_shoe from '../assets/outfit2_shoe.png'
-import gq from "../assets/GQ.png"
-import gentlemens_journal from "../assets/gentlemens-journal.avif"
-import esquire from "../assets/esquire.png"
-import high_snobiety from "../assets/high_snobiety.png"
-import hm from "../assets/hm.png"
-import mr_potter from "../assets/mr_potter.png"
+import hero from '../assets/Landing_Page/hero.jpg'
+import hero1 from '../assets/Landing_Page/hero1.png'
+import trending1 from '../assets/Landing_Page/trending1.png'
+import trending2 from '../assets/Landing_Page/trending2.png'
+import trending3 from '../assets/Landing_Page/trending3.png'
+import sneakers from '../assets/Landing_Page/sneakers.png'
+import sunglasses from '../assets/Landing_Page/sunglasses.png'
+import necklace from '../assets/Landing_Page/necklace.png'
+import cap from '../assets/Landing_Page/cap.png'
+import sandals from '../assets/Landing_Page/sandals.png'
+import outfit1_shirt from '../assets/Landing_Page/outfit1_shirt.png'
+import outfit1_pant from '../assets/Landing_Page/outfit1_pant.png'
+import outfit1_shoe from '../assets/Landing_Page/outfit1_shoe.png'
+import outfit2_shirt from '../assets/Landing_Page/outfit2_shirt.png'
+import outfit2_pant from '../assets/Landing_Page/outfit2_pant.png'
+import outfit2_shoe from '../assets/Landing_Page/outfit2_shoe.png'
+import gq from "../assets/Landing_Page/GQ.png"
+import gentlemens_journal from "../assets/Landing_Page/gentlemens-journal.avif"
+import esquire from "../assets/Landing_Page/esquire.png"
+import high_snobiety from "../assets/Landing_Page/high_snobiety.png"
+import hm from "../assets/Landing_Page/hm.png"
+import mr_potter from "../assets/Landing_Page/mr_potter.png"
+import guide1 from "../assets/Landing_Page/guide1.png"
+import guide2 from "../assets/Landing_Page/guide2.png"
+import blog1 from "../assets/Landing_Page/blog1.png"
+import blog2 from "../assets/Landing_Page/blog2.png"
+import blog3 from "../assets/Landing_Page/blog3.png"
+import blog4 from "../assets/Landing_Page/blog4.png"
+import story1 from "../assets/Landing_Page/story1.jpg"
+import story2 from "../assets/Landing_Page/story2.png"
+import footerImage from "../assets/Landing_Page/footer_image.png"
 
 const HERO_IMAGE = hero;
 const FONTS = `@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Nunito+Sans:wght@500&family=Oswald:wght@400;500&family=Poppins:wght@400;500;600&display=swap');`;
@@ -478,8 +487,8 @@ function Accessories() {
 }
 
 const GUIDES = [
-  { title: "Groom’s Guide", text: "Everything You Need For Your Big Day", image: "/images/groom-guide.jpg", rule: true },
-  { title: "Gift Guide", text: "Timeless Gift For Every Occasion", image: "/images/gift-guide.jpg" },
+  { title: "Groom’s Guide", text: "Everything You Need For Your Big Day", image: guide1, rule: true },
+  { title: "Gift Guide", text: "Timeless Gift For Every Occasion", image: guide2 },
 ];
 
 // Add each publication's official logo file in "logo". Until then its name shows as text.
@@ -530,22 +539,160 @@ function AsSeenIn() {
         {[0, 1].map((copy) => (
           <ul key={copy} aria-hidden={copy === 1} className="flex items-center gap-35">
             {PRESS.map(({ name, logo, scale }) => (
-  <li
-    key={name}
-    className="flex h-[min(3.4vw,49px)] w-36 shrink-0 items-center justify-center overflow-hidden px-2 max-[559px]:h-8 max-[559px]:w-24"
-  >
-    <img
-      src={logo}
-      alt={name}
-      className={`h-full w-full object-contain ${scale || "scale-100"}`}
-    />
-  </li>
-))}
+              <li
+                key={name}
+                className="flex h-[min(3.4vw,49px)] w-36 shrink-0 items-center justify-center overflow-hidden px-2 max-[559px]:h-8 max-[559px]:w-24"
+              >
+                <img
+                  src={logo}
+                  alt={name}
+                  className={`h-full w-full object-contain ${scale || "scale-100"}`}
+                />
+              </li>
+            ))}
 
           </ul>
         ))}
       </div>
     </section>
+  );
+}
+
+const BLOGS = [
+  { title: "How To Build A Capsule Wardrobe That Works Every Day", image: blog1 },
+  { title: "Trending Spring Outfits For A Fresh Luxury Look", image: blog2 },
+  { title: "How To Choose Outfits Based On Body Type And Skin Tone", image: blog3 },
+  { title: "How AI Virtual Try-On Is Changing Online Fashion Shopping", image: blog4 },
+];
+
+const STORY_IMAGES = { left: story1, right: story2 };
+
+function Blogs() {
+  return (
+    <section className="bg-[#1e1e1e] px-[min(4.85vw,70px)] pt-[min(10vw,144px)] pb-[min(11vw,158px)] text-white max-[559px]:px-6 max-[559px]:py-12">
+      <div className="flex items-center justify-between gap-4">
+        <div>
+          <h2 className={`${serif} text-[length:min(2.65vw,38px)] leading-tight max-[559px]:text-3xl`}>Blogs</h2>
+          <p className={`${caption} mt-[min(0.7vw,10px)] text-[length:min(1.17vw,17px)] max-[559px]:text-sm`}>
+            Style Tips And Ideas To Help You Dress With Confidence.
+          </p>
+        </div>
+        <OrangeButton className="shrink-0">Read All</OrangeButton>
+      </div>
+
+      <div className="mt-[min(6.6vw,95px)] grid grid-cols-4 gap-[min(5.6vw,81px)] max-[559px]:mt-8 max-[559px]:grid-cols-2 max-[559px]:gap-4">
+        {BLOGS.map((blog) => (
+          <a key={blog.title} href="#" className="group">
+            <Photo src={blog.image} alt="" className="aspect-[143/156] w-full transition-opacity group-hover:opacity-90" />
+            <h3 className={`${caption} mt-[min(1.8vw,26px)] text-[length:min(0.92vw,14px)] leading-[1.45] group-hover:underline max-[559px]:mt-2 max-[559px]:text-xs`}>
+              {blog.title}
+            </h3>
+          </a>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function StyleStory() {
+  return (
+    <section className="grid h-[min(31vw,447px)] grid-cols-[193fr_385fr_203fr] bg-[#fff0da] max-[559px]:h-auto max-[559px]:grid-cols-2">
+      <Photo src={STORY_IMAGES.left} alt="Man in a brown suit" className="h-full min-h-0 max-[559px]:h-56" />
+
+      <div className="flex flex-col items-center justify-center text-center text-[#1c1c1c] max-[559px]:order-last max-[559px]:col-span-2 max-[559px]:px-6 max-[559px]:py-10">
+        <h2 className={`${serif} text-[length:min(2.8vw,40px)] leading-tight max-[559px]:text-3xl`}>
+          Style Is Personal We Make It Effortless
+        </h2>
+        <p className={`${sans} mt-[min(0.6vw,9px)] text-[length:min(0.9vw,13px)] max-[559px]:mt-3 max-[559px]:text-sm`}>
+          Outfit Theory Is Built For Men Who Value Quality, Simplicity And Timeless Style.
+        </p>
+        <button
+          type="button"
+          className={`${condensed} mt-[min(2.4vw,35px)] bg-[#1c1c1c] px-[min(1.7vw,25px)] py-[min(0.8vw,12px)] text-[length:min(1.05vw,15px)] font-medium uppercase tracking-wider text-white transition-colors hover:bg-black max-[559px]:mt-6 max-[559px]:px-6 max-[559px]:py-3 max-[559px]:text-sm`}
+        >
+          Our Story
+        </button>
+      </div>
+
+      <Photo src={STORY_IMAGES.right} alt="Man in a black leather jacket" className="h-full min-h-0 max-[559px]:h-56" />
+    </section>
+  );
+}
+
+const BRAND = { name: "Lee Cooper", logo: footerImage };
+
+const FOOTER_LINKS = ["Shop", "Accessories", "Guides", "Made to Measure", "Customer Care"];
+const LEGAL_LINKS = ["Terms & Conditions", "Privacy Policy"];
+const SOCIAL_LINKS = ["Youtube", "Instagram", "Facebook", "Pinterest", "Twitter"];
+
+function Collection() {
+  return (
+    <section className="flex items-center justify-between px-[min(10.75vw,155px)] pt-[min(9.6vw,138px)] pb-[min(5.5vw,79px)] max-[559px]:flex-col max-[559px]:gap-6 max-[559px]:px-6 max-[559px]:py-12">
+      <div className="flex w-[min(12.3vw,177px)] justify-center max-[559px]:w-40">
+        {BRAND.logo ? (
+          <img src={BRAND.logo} alt={BRAND.name} className="w-full scale-120" />
+        ) : (
+          <span className={`${serif} whitespace-nowrap text-[length:min(2.6vw,38px)] text-[#111] max-[559px]:text-3xl`}>{BRAND.name}</span>
+        )}
+      </div>
+
+      <div className="text-center">
+        <p className={`${condensed} text-[length:min(1.1vw,16px)] uppercase tracking-[0.18em] text-[#6f6f6f] max-[559px]:text-sm`}>
+          New Collection
+        </p>
+        <h2 className={`${serif} mt-[min(0.7vw,10px)] text-[length:min(2.75vw,40px)] leading-tight text-[#111] max-[559px]:text-3xl`}>
+          Heritage in Every Detail
+        </h2>
+        <p className={`${sans} mt-[min(0.6vw,9px)] text-[length:min(1.02vw,15px)] text-[#6f6f6f] max-[559px]:text-sm`}>
+          Spring / Summer 2026
+        </p>
+      </div>
+
+      <button
+        type="button"
+        className={`${condensed} h-[min(4.1vw,59px)] cursor-pointer w-[min(17vw,245px)] bg-[#1c1c1c] text-[length:min(1.15vw,16px)] font-medium uppercase tracking-[0.12em] text-white transition-colors hover:bg-black max-[559px]:h-12 max-[559px]:w-60 max-[559px]:text-sm`}
+      >
+        Shop The Collection
+      </button>
+    </section>
+  );
+}
+
+function LinkRow({ items, className }) {
+  return (
+    <ul className={`flex flex-wrap gap-x-[min(3.3vw,48px)] gap-y-2 max-[559px]:justify-center max-[559px]:gap-x-5 ${className}`}>
+      {items.map((item) => (
+        <li key={item}>
+          <a href="#" className="hover:underline">{item}</a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Footer() {
+  const row = "flex items-center justify-between max-[559px]:flex-col max-[559px]:gap-5";
+  const small = `${condensed} uppercase tracking-[0.12em] text-[#333] text-[length:min(0.82vw,12px)] max-[559px]:text-xs`;
+
+  return (
+    <footer className="px-[min(4.7vw,68px)] pt-[min(1.5vw,22px)] pb-[min(3.8vw,55px)] text-[#111] max-[559px]:px-6 max-[559px]:pb-8">
+      <div className={row}>
+        <a href="#" className={`${serif} text-[length:min(2.15vw,31px)] leading-none tracking-[0.2em] max-[559px]:text-2xl`}>
+          OUT<em className="text-[1.2em] tracking-[0.08em]">fit</em>THEORY
+        </a>
+        <LinkRow items={FOOTER_LINKS} className={`${caption} text-[length:min(0.9vw,13px)] max-[559px]:text-sm`} />
+      </div>
+
+      <div className={`${row} mt-[min(1.8vw,26px)] max-[559px]:mt-6`}>
+        <LinkRow items={LEGAL_LINKS} className={small} />
+        <LinkRow items={SOCIAL_LINKS} className={small} />
+      </div>
+
+      <div className={`${row} ${caption} mt-[min(4.8vw,69px)] text-[length:min(0.9vw,13px)] max-[559px]:mt-8 max-[559px]:text-xs`}>
+        <p>© 2026 Outfit Theory India</p>
+        
+      </div>
+    </footer>
   );
 }
 
@@ -565,7 +712,12 @@ export default function OutfitTheory() {
         <Divider />
         <Guides />
         <AsSeenIn />
+        <Blogs />
+        <StyleStory />
+        <Collection />
+        <Divider />
       </main>
+      <Footer />
     </div>
   );
 }
