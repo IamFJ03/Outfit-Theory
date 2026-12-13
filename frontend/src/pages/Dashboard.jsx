@@ -9,6 +9,18 @@ import sunglasses from '../assets/sunglasses.png'
 import necklace from '../assets/necklace.png'
 import cap from '../assets/cap.png'
 import sandals from '../assets/sandals.png'
+import outfit1_shirt from '../assets/outfit1_shirt.png'
+import outfit1_pant from '../assets/outfit1_pant.png'
+import outfit1_shoe from '../assets/outfit1_shoe.png'
+import outfit2_shirt from '../assets/outfit2_shirt.png'
+import outfit2_pant from '../assets/outfit2_pant.png'
+import outfit2_shoe from '../assets/outfit2_shoe.png'
+import gq from "../assets/GQ.png"
+import gentlemens_journal from "../assets/gentlemens-journal.avif"
+import esquire from "../assets/esquire.png"
+import high_snobiety from "../assets/high_snobiety.png"
+import hm from "../assets/hm.png"
+import mr_potter from "../assets/mr_potter.png"
 
 const HERO_IMAGE = hero;
 const FONTS = `@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Nunito+Sans:wght@500&family=Oswald:wght@400;500&family=Poppins:wght@400;500;600&display=swap');`;
@@ -251,7 +263,7 @@ function OrangeButton({ children, className = "" }) {
   return (
     <button
       type="button"
-      className={`${condensed} bg-[#d64a0b] px-[min(1.1vw,16px)] py-[min(0.85vw,12px)] text-[length:min(1.05vw,15px)] font-medium uppercase tracking-wider text-white transition-colors hover:bg-[#b83f08] max-[559px]:px-8 max-[559px]:py-3 max-[559px]:text-sm ${className}`}
+      className={`${condensed} cursor-pointer bg-[#d64a0b] px-[min(1.1vw,16px)] py-[min(0.85vw,12px)] text-[length:min(1.05vw,15px)] font-medium uppercase tracking-wider text-white transition-colors hover:bg-[#b83f08] max-[559px]:px-8 max-[559px]:py-3 max-[559px]:text-sm ${className}`}
     >
       {children} <span aria-hidden="true">→</span>
     </button>
@@ -276,9 +288,8 @@ function Reimagined() {
                 type="button"
                 aria-pressed={i === active}
                 onClick={() => setActive(i)}
-                className={`${condensed} text-[length:min(2vw,29px)] font-medium uppercase leading-[1.95] transition-colors max-[559px]:text-xl ${
-                  i === active ? "text-[#d64a0b]" : "text-[#f6bda3] hover:text-[#e8875a]"
-                }`}
+                className={`${condensed} text-[length:min(2vw,29px)] font-medium uppercase leading-[1.95] transition-colors max-[559px]:text-xl ${i === active ? "text-[#d64a0b]" : "text-[#f6bda3] hover:text-[#e8875a]"
+                  }`}
               >
                 {item.tab}
               </button>
@@ -339,8 +350,22 @@ function Trending() {
   );
 }
 const MINI_CAPSULE = [
-  { name: "Street Fashion Capsule - Made In Italy", image: "/images/street-capsule.jpg" },
-  { name: "Summer Capsule - Made In Italy", image: "/images/summer-capsule.jpg" },
+  {
+    name: "Street Fashion Capsule - Made In Italy",
+    layers: [
+      { src: outfit1_shirt, left: 13.39, top: 0, width: 55.43, z: 100 },
+      { src: outfit1_pant, left: 36.0, top: 20.81, width: 50.84, z: 1 },
+      { src: outfit1_shoe, left: 63.6, top: 60.03, width: 26.71, z: 100 },
+    ]
+  },
+  {
+    name: "Summer Capsule - Made In Italy",
+    layers: [
+      { src: outfit2_shirt, left: 13.73, top: 0, width: 55.43, z: 10 },
+      { src: outfit2_pant, left: 36.21, top: 20.81, width: 50.09, z: 1 },
+      { src: outfit2_shoe, left: 63.79, top: 62.32, width: 25.31, z: 10 },
+    ]
+  },
 ];
 
 const CAPSULES = [
@@ -371,9 +396,8 @@ function CapsuleShop() {
               type="button"
               aria-pressed={i === active}
               onClick={() => setActive(i)}
-              className={`${condensed} block text-[length:min(2.4vw,35px)] font-medium uppercase leading-[1.75] transition-colors max-[559px]:text-2xl ${
-                i === active ? "text-[#111]" : "text-[#9a9a9a] hover:text-[#555]"
-              }`}
+              className={`${condensed} block text-[length:min(2.4vw,35px)] font-medium uppercase leading-[1.75] transition-colors max-[559px]:text-2xl ${i === active ? "text-[#111]" : "text-[#9a9a9a] hover:text-[#555]"
+                }`}
             >
               {capsule.tab}
             </button>
@@ -386,10 +410,38 @@ function CapsuleShop() {
       <div className="grid grid-cols-2 items-end pt-[min(9.8vw,141px)] max-[559px]:pt-0">
         {CAPSULES[active].items.map((item) => (
           <a key={item.name} href="#" className="group flex flex-col items-center text-center">
-            <div className="flex h-[min(29.6vw,426px)] w-full items-center justify-center max-[559px]:h-48">
-              {item.image && (
-                <img src={item.image} alt={item.name} className="h-full w-full object-contain mix-blend-darken transition-transform group-hover:scale-[1.03]" />
+            {/* Add 'relative' so absolute layers stay inside this box */}
+            <div className="relative flex h-[min(29.6vw,426px)] w-full items-center justify-center max-[559px]:h-48">
+
+              {/* Render layered outfit items */}
+              {item.layers ? (
+                <div className="relative h-full w-full transition-transform group-hover:scale-[1.03]">
+                  {item.layers.map((layer, index) => (
+                    <img
+                      key={index}
+                      src={layer.src}
+                      alt={`${item.name} layer ${index + 1}`}
+                      style={{
+                        left: `${layer.left}%`,
+                        top: `${layer.top}%`,
+                        width: `${layer.width}%`,
+                        zIndex: layer.z ?? 1,
+                      }}
+                      className="absolute h-auto object-contain"
+                    />
+                  ))}
+                </div>
+              ) : (
+                /* Fallback for tabs that still use a single image */
+                item.image && (
+                  <img
+                    src={item.image}
+                    alt={item.name}
+                    className="h-full w-full object-contain mix-blend-darken transition-transform group-hover:scale-[1.03]"
+                  />
+                )
               )}
+
             </div>
             <p className={`${sans} mt-[min(2.6vw,37px)] text-[length:min(1.05vw,15px)] font-medium text-[#111] max-[559px]:mt-3 max-[559px]:text-xs`}>
               {item.name}
@@ -425,6 +477,78 @@ function Accessories() {
   );
 }
 
+const GUIDES = [
+  { title: "Groom’s Guide", text: "Everything You Need For Your Big Day", image: "/images/groom-guide.jpg", rule: true },
+  { title: "Gift Guide", text: "Timeless Gift For Every Occasion", image: "/images/gift-guide.jpg" },
+];
+
+// Add each publication's official logo file in "logo". Until then its name shows as text.
+const PRESS = [
+  { name: "GQ", logo: gq, scale: "scale-90" },
+  { name: "Esquire", logo: esquire, scale: "scale-[2.2]" },
+  { name: "Mr Porter", logo: mr_potter, scale: "scale-[2.5]" },
+  { name: "Highsnobiety", logo: high_snobiety, scale: "scale-[2.5]" },
+  { name: "Gentleman's Journal", logo: gentlemens_journal, scale: "scale-[1.2]" },
+  { name: "H&M", logo: hm, scale: "scale-100" },
+];
+
+
+function Guides() {
+  return (
+    <section className="grid grid-cols-[394fr_374fr] gap-[min(4.15vw,60px)] bg-[#fdf9f6] px-[min(4.8vw,69px)] pt-[min(3vw,44px)] pb-[min(4vw,58px)] max-[559px]:grid-cols-1 max-[559px]:gap-5 max-[559px]:p-5">
+      {GUIDES.map((guide) => (
+        <article key={guide.title} className="relative h-[min(49vw,706px)] overflow-hidden bg-neutral-700 text-center text-white max-[559px]:h-[420px]">
+          {guide.image && <img src={guide.image} alt="" className="absolute inset-0 h-full w-full object-cover" />}
+          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/50 to-transparent px-[min(1.9vw,28px)] pt-[min(8vw,115px)] pb-[min(2vw,29px)] max-[559px]:px-4 max-[559px]:pb-6">
+            <h3 className={`${serif} text-[length:min(2.9vw,42px)] uppercase leading-tight tracking-[0.06em] max-[559px]:text-3xl`}>
+              {guide.title}
+            </h3>
+            <p className={`${caption} mt-[min(0.4vw,6px)] text-[length:min(1.35vw,19px)] max-[559px]:text-sm`}>{guide.text}</p>
+            <div className={`mt-[min(0.6vw,9px)] border-t ${guide.rule ? "border-white/25" : "border-transparent"}`} />
+            <p className={`${condensed} mt-[min(0.6vw,9px)] text-[length:min(1.2vw,17px)] font-medium uppercase tracking-[0.5em] max-[559px]:mt-2 max-[559px]:text-xs`}>
+              Coming Soon
+            </p>
+          </div>
+        </article>
+      ))}
+    </section>
+  );
+}
+
+function AsSeenIn() {
+  return (
+    <section className="overflow-hidden pt-[min(8vw,115px)] pb-[min(7.5vw,108px)] text-center max-[559px]:py-12">
+      <style>{`
+        @keyframes press-scroll { to { transform: translateX(-50%); } }
+        .press-track { animation: press-scroll 30s linear infinite; }
+        .press-track:hover { animation-play-state: paused; }
+        @media (prefers-reduced-motion: reduce) { .press-track { animation: none; } }
+      `}</style>
+      <h2 className={`${serif} text-[length:min(2.7vw,39px)] leading-tight text-[#111] max-[559px]:text-3xl`}>As Seen In</h2>
+
+      <div className="press-track mt-[min(3.6vw,52px)] flex w-max items-center max-[559px]:mt-8">
+        {[0, 1].map((copy) => (
+          <ul key={copy} aria-hidden={copy === 1} className="flex items-center gap-35">
+            {PRESS.map(({ name, logo, scale }) => (
+  <li
+    key={name}
+    className="flex h-[min(3.4vw,49px)] w-36 shrink-0 items-center justify-center overflow-hidden px-2 max-[559px]:h-8 max-[559px]:w-24"
+  >
+    <img
+      src={logo}
+      alt={name}
+      className={`h-full w-full object-contain ${scale || "scale-100"}`}
+    />
+  </li>
+))}
+
+          </ul>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export default function OutfitTheory() {
   return (
     <div className="min-h-screen bg-white antialiased">
@@ -439,6 +563,8 @@ export default function OutfitTheory() {
         <CapsuleShop />
         <Accessories />
         <Divider />
+        <Guides />
+        <AsSeenIn />
       </main>
     </div>
   );
