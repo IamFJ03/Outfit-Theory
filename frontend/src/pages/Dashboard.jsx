@@ -696,7 +696,7 @@ function Footer() {
   );
 }
 
-export default function OutfitTheory() {
+export default function Dashboard() {
   return (
     <div className="min-h-screen bg-white antialiased">
       <style>{FONTS}</style>
