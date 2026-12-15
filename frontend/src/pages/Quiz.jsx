@@ -239,9 +239,91 @@ function SkinStep({ tone, setTone, onBack, onContinue }) {
   );
 }
  
-const STEPS = ["landing", "email", "skin"];
+const OCCASIONS = [
+  "Casual",
+  "Business Casual",
+  "Night Out",
+  "Leisure",
+  "Active",
+  "Special Occasion",
+];
+
+function DressStep({ selected, setSelected, onBack, onContinue }) {
+  const toggle = (o) =>
+    setSelected(selected.includes(o) ? selected.filter((x) => x !== o) : [...selected, o]);
+  const none = selected.length === 0;
+
+  return (
+    <div className="flex flex-col items-center px-6 py-14 text-center font-['Poppins',sans-serif] lg:py-20">
+      <h2 className="font-['Instrument_Serif',serif] text-4xl italic leading-tight text-black sm:text-5xl">
+        Define Your Daily Dress Code
+      </h2>
+      <p className="mt-4 max-w-2xl text-sm leading-relaxed text-neutral-500">
+        From relaxed mornings to important meetings, select the styles that
+        match your routine. Choose all that apply so we can recommend outfits for
+        every moment of your day.
+      </p>
+
+      <div
+        role="group"
+        aria-label="Dress code"
+        className="mt-12 flex max-w-3xl flex-wrap justify-center gap-3 sm:gap-4"
+      >
+        {OCCASIONS.map((o) => {
+          const active = selected.includes(o);
+          return (
+            <button
+              key={o}
+              type="button"
+              aria-pressed={active}
+              onClick={() => toggle(o)}
+              className={`relative flex h-10 min-w-[110px] cursor-pointer items-center justify-center rounded-md border px-6 text-[11px] text-black transition-colors duration-200 ${
+                active
+                  ? "border-neutral-300 bg-[#fdebdc]"
+                  : "border-neutral-300 bg-white hover:bg-neutral-50"
+              }`}
+            >
+              {o}
+              <span
+                aria-hidden="true"
+                className={`absolute -right-1.5 -top-1.5 flex h-4 w-4 items-center justify-center rounded-full border text-[9px] leading-none ${
+                  active
+                    ? "border-black bg-black text-white"
+                    : "border-neutral-400 bg-white"
+                }`}
+              >
+                {active && "✓"}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="mt-24 flex items-center gap-4">
+        <button
+          type="button"
+          onClick={onBack}
+          aria-label="Go back"
+          className="flex h-[52px] w-[60px] cursor-pointer items-center justify-center border border-neutral-300 bg-white text-lg text-neutral-700 transition-colors hover:border-black"
+        >
+          ←
+        </button>
+        <button
+          type="button"
+          disabled={none}
+          onClick={() => onContinue(selected)}
+          className="h-[52px] w-52 cursor-pointer bg-black font-['Barlow_Condensed',sans-serif] text-base font-semibold uppercase tracking-[0.1em] text-white transition-colors duration-300 hover:bg-[#1c1c1c] disabled:cursor-not-allowed disabled:bg-neutral-100 disabled:text-neutral-800"
+        >
+          Continue <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </div>
+  );
+}
+
+const STEPS = ["landing", "email", "skin", "dress"];
 const TOTAL = 6;
- 
+
 export default function Quiz({
   imageSrc = "/hero.jpg",
   onContinue,
@@ -254,7 +336,8 @@ export default function Quiz({
   const [leaving, setLeaving] = useState(false);
   const [email, setEmail] = useState("");
   const [tone, setTone] = useState("medium");
- 
+  const [dress, setDress] = useState(["Casual"]);
+
   function go(next, d = 1) {
     setDir(d);
     setLeaving(true);
@@ -264,14 +347,14 @@ export default function Quiz({
       window.scrollTo(0, 0);
     }, 300);
   }
- 
+
   const idx = STEPS.indexOf(step);
   const progress = (idx / TOTAL) * 100;
- 
+
   return (
     <div className="flex min-h-screen flex-col overflow-x-hidden bg-white">
       <Header progress={progress} />
- 
+
       <main className="flex flex-1 flex-col">
         <div
           key={step}
@@ -309,12 +392,22 @@ export default function Quiz({
               tone={tone}
               setTone={setTone}
               onBack={() => go("email", -1)}
-              onContinue={(t) => onComplete?.({ email, skinTone: t })}
+              onContinue={() => go("dress")}
+            />
+          )}
+          {step === "dress" && (
+            <DressStep
+              selected={dress}
+              setSelected={setDress}
+              onBack={() => go("skin", -1)}
+              onContinue={(d) =>
+                onComplete?.({ email, skinTone: tone, dressCodes: d })
+              }
             />
           )}
         </div>
       </main>
- 
+
       <style>{`
         @keyframes stepInR { from { opacity: 0; transform: translateX(40px); } }
         @keyframes stepInL { from { opacity: 0; transform: translateX(-40px); } }
@@ -322,4 +415,5 @@ export default function Quiz({
     </div>
   );
 }
+
  
